@@ -1,0 +1,31 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+    "wheel"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dat560-assignment1"
+version = "0.1.0"
+description = "Course assignment package with VAE implementation and grading scripts."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch==2.2.2",
+    "numpy==1.26.4",
+    "torchvision",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.2.0",
+]
+
+[tool.setuptools.packages.find]
+include = [
+    "data",
+    "grader",
+    "student",
+    "tests",
+]
