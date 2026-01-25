@@ -65,6 +65,7 @@ class VAE(nn.Module):
         mu, logvar = self.encode(x)
         z = self.reparameterize(mu, logvar)
         logits = self.decode(z)
+        #return everything loss needs 
         return {"logits": logits, "mu": mu, "logvar": logvar, "z": z}
 
 
@@ -81,7 +82,7 @@ def beta_schedule(step: int, beta_max: float, warmup_steps: int) -> float:
     returns:
         Current beta value (float)
     """
-    # Linear warmup: 0 -> beta_max over warmup_steps, then constant
+    #if no warmup, then constant
     if warmup_steps <= 0:
         return float(beta_max)
     frac = min(max(step, 0) / float(warmup_steps), 1.0)
@@ -100,7 +101,6 @@ def kl_divergence(mu: torch.Tensor, logvar: torch.Tensor) -> torch.Tensor:
     Returns:
         KL divergence averaged over the batch, scalar tensor
     """
-    # KL per sample: 0.5 * sum(mu^2 + exp(logvar) - 1 - logvar)
     kl_per_sample = 0.5 * torch.sum(mu.pow(2) + torch.exp(logvar) - 1.0 - logvar, dim=1)
     return kl_per_sample.mean()
 
